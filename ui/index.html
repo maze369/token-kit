@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Token</title>
+<style>
+  :root { --bg:#0b0e14; --card:#141925; --line:#222a3a; --text:#e6e9ef; --muted:#8b93a7; --accent:#5b8cff; --good:#3fb950; --bad:#f85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:560px; margin:0 auto; padding:32px 18px 60px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
+  h1 { font-size:22px; margin:0; letter-spacing:-.01em; }
+  .sym { color:var(--muted); font-weight:600; }
+  button { font:inherit; font-weight:600; border:1px solid var(--line); background:#1b2333; color:var(--text); border-radius:10px; padding:10px 14px; cursor:pointer; transition:.15s; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px; }
+  .row { display:flex; justify-content:space-between; gap:10px; padding:5px 0; }
+  .row .k { color:var(--muted); } .row .v { font-variant-numeric:tabular-nums; text-align:right; word-break:break-all; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .big { font-size:30px; font-weight:700; letter-spacing:-.02em; }
+  label { display:block; color:var(--muted); font-size:13px; margin:10px 0 5px; }
+  input { width:100%; font:inherit; background:#0e1320; border:1px solid var(--line); color:var(--text); border-radius:10px; padding:11px 12px; }
+  input:focus { outline:none; border-color:var(--accent); }
+  .actions { display:flex; gap:8px; margin-top:12px; }
+  .actions button { flex:1; }
+  .badge { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .badge.on { color:var(--good); border-color:#1f3d27; background:#0f1f15; }
+  .hide { display:none !important; }
+  .note { color:var(--muted); font-size:13px; margin-top:8px; min-height:18px; }
+  .note.err { color:var(--bad); } .note.ok { color:var(--good); }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Token</h1>
+    <button id="connect" class="primary">Connect wallet</button>
+  </header>
+
+  <div class="card">
+    <div class="row"><span class="k">Token</span><span class="v"><span id="t-name">—</span> <span class="sym" id="t-sym"></span> <span class="badge" id="t-mint"></span></span></div>
+    <div class="row"><span class="k">Contract</span><span class="v"><a id="t-addr" target="_blank" rel="noopener">—</a></span></div>
+    <div class="row"><span class="k">Network</span><span class="v" id="t-chain">—</span></div>
+    <div class="row"><span class="k">Total supply</span><span class="v" id="t-supply">—</span></div>
+    <div class="actions"><button id="add-token">Add to wallet</button></div>
+  </div>
+
+  <div class="card" id="balance-card">
+    <div class="k" style="color:var(--muted);font-size:13px">Your balance</div>
+    <div class="big"><span id="b-amt">—</span> <span class="sym" id="b-sym"></span></div>
+    <div class="note" id="b-addr"></div>
+  </div>
+
+  <div class="card" id="transfer-card">
+    <strong>Transfer</strong>
+    <label>Recipient address</label><input id="x-to" placeholder="0x…" autocomplete="off" />
+    <label>Amount</label><input id="x-amt" placeholder="0.0" inputmode="decimal" />
+    <div class="actions"><button id="x-send" class="primary">Send</button></div>
+    <div class="note" id="x-note"></div>
+  </div>
+
+  <div class="card hide" id="faucet-card">
+    <strong>Faucet</strong>
+    <div class="note" id="f-info"></div>
+    <div class="actions"><button id="f-claim" class="primary">Claim <span id="f-amt"></span></button></div>
+    <div class="note" id="f-note"></div>
+  </div>
+
+  <div class="card hide" id="mint-card">
+    <strong>Mint <span class="badge on">owner</span></strong>
+    <label>Recipient</label><input id="m-to" placeholder="0x… (default: you)" autocomplete="off" />
+    <label>Amount</label><input id="m-amt" placeholder="0.0" inputmode="decimal" />
+    <div class="actions"><button id="m-send">Mint</button></div>
+    <div class="note" id="m-note"></div>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

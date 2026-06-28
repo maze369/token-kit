@@ -1,0 +1,16 @@
+{
+  "name": "token-kit",
+  "version": "1.0.0",
+  "description": "Configure, deploy, and host your own ERC-20 token — contract + UI, no code required.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "deploy": "node deploy/deploy.mjs"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2",
+    "ethers": "^6.13.0",
+    "solc": "0.8.22",
+    "yaml": "^2.4.0"
+  }
+}

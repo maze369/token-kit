@@ -1,0 +1,48 @@
+# ───────────────────────────────────────────────────────────────────────────
+# token-kit — configure your ERC-20, deploy it, host the UI.  No code edits.
+#
+#   cp config.example.yaml config.yaml      # then edit config.yaml
+#   npm install
+#   PRIVATE_KEY=0xYOURKEY npm run deploy     # deploys + writes ui/deployed.json
+#   # host the ui/ folder on your domain — see ui/README.md
+# ───────────────────────────────────────────────────────────────────────────
+
+token:
+  name: "My Token"
+  symbol: "MYT"
+  decimals: 18
+
+  # Whole tokens minted to `owner` at deploy (0 = none; rely on faucet/mint).
+  initialSupply: 1000000
+
+  # true  = owner can mint more later (mint button shows in the UI for the owner)
+  # false = supply is fixed at deploy forever — credibly capped.
+  mintable: true
+
+  # Address that owns the token + receives initialSupply. Blank = the deployer.
+  owner: ""
+
+  faucet:
+    enabled: false           # true = anyone can claim() tokens from the UI
+    amount: 100              # whole tokens per claim
+    cooldownSeconds: 86400   # seconds between claims per address (86400 = 1 day)
+
+chain:
+  name: "Ethereum Sepolia"   # shown in the UI
+  chainId: 11155111
+  rpc: "https://rpc.sepolia.org"
+  explorer: "https://sepolia.etherscan.io"
+  # Native gas coin of this chain — used when the UI offers to add the network
+  # to a visitor's wallet. Set these to your chain's coin (not ETH) if different.
+  nativeCurrency:
+    name: "Ether"
+    symbol: "ETH"
+    decimals: 18
+  # Optional EIP-1559 vs legacy gas. Leave blank for auto. Set a number (wei) to
+  # pin a legacy gasPrice on chains that need it.
+  legacyGasPrice: ""
+
+ui:
+  title: "My Token"
+  # Where you'll host ui/ — used only for share/meta links.
+  url: "https://token.mydomain.example"
